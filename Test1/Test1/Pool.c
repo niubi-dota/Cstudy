@@ -3,11 +3,39 @@
 
 #include <stdio.h>
 
-int main()
+//每4k一个block节点
+struct  mp_node_s
 {
-    printf("Hello World!\n");
+	unsigned char* end;//块的结尾
+	unsigned char* last;//块使用到哪里了
+	struct mp_node_s *next;//链表
+	int quote;//引用计数
+	int failed;//失败标志
+};
+
+struct mp_large_s
+{
+	int size;//申请的内存大小
+	void* alloc;//大块内存起始地址
+	struct mp_large_s* next;//链表
+};
+
+struct mp_pool_s
+{
+	struct mp_node_s* head;
+	struct mp_node_s* current;
+	struct mp_large_s* large;
+};
+
+void* mp_creat_pool()
+{
+	posix_memalign();
 }
 
+int main()
+{
+	printf("666");
+}
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
 // 调试程序: F5 或调试 >“开始调试”菜单
 
